@@ -516,7 +516,7 @@
     var c = E.compareHousehold(P, household(), st.lp), cur = c.current, lv = c.levy;
     var W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var g = cv.getContext("2d"); if (!g) return;
-    var F = '"Archivo", system-ui, sans-serif', M = '"IBM Plex Mono", ui-monospace, monospace';
+    var F = '"Katagami Sans", system-ui, sans-serif', M = '"Katagami Mono", ui-monospace, monospace';
     g.fillStyle = "#f2efe6"; g.fillRect(0, 0, W, H);
     g.fillStyle = "#0b0b0b"; g.font = "700 22px " + M; g.fillText("KDO PLATÍ? · SIMULACE PRO DOMÁCNOST", 60, 70);
     var who = st.adults.map(function (a) { return typeLabel(a.type).toLowerCase() + (withInc && a.type !== "none" ? " " + num(Math.round((+a.gross || 0) / 1000) * 1000) + " Kč" : ""); }).join(", ");
