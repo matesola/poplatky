@@ -28,7 +28,7 @@ function diff(a, b, p, acc) {
 }
 // Vědomé, zdrojově doložené změny (cokoli jiného je regrese):
 const ALLOWED = {
-  "COUNTRIES.SI.note": "Slovinské referendum: rozdíl 2 633 hlasů po započtení zahraničí (RTV SLO, 19. 10. 2026), dříve průběžných 546",
+  "COUNTRIES.SI.note": "Slovinské referendum: úřední výsledek, rozdíl 2 900 hlasů (DVK, 29. 10. 2026)",
   "COUNTRIES.SI.facts.3": "tamtéž",
   "COUNTRIES.CZ.note": "Odkaz „kapitola 3“ nahrazen obecným odkazem po přečíslování kapitol (ux-2)",
 };

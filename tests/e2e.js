@@ -48,7 +48,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
 
     await t(`[${label}] úvodní statistiky mají skutečná čísla`, async () => {
       const nums = await p.$$eval(".stat .num", (els) => els.map((e) => e.textContent.replace(/[\s\u00a0]+/g, "")));
-      assert(nums.join("|") === "103let|€363|17|2633", nums.join("|"));
+      assert(nums.join("|") === "103let|€363|17|2900", nums.join("|"));
     });
     await t(`[${label}] evropský přehled: mapa, žebříček, karty zemí`, async () => {
       assert((await p.$$("#mapSvg path.c")).length >= 40, "mapa");
@@ -162,7 +162,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const p = await ctx.newPage(); await p.goto(base);
     const nums = await p.$$eval(".stat .num", (els) => els.map((e) => e.textContent.replace(/[\s\u00a0]+/g, "")));
-    assert(nums.join("|") === "103let|€363|17|2633", nums.join("|"));
+    assert(nums.join("|") === "103let|€363|17|2900", nums.join("|"));
     assert((await p.textContent("#simulace")).includes("Kolik bych platil já?"));
     await ctx.close();
   });
@@ -265,7 +265,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
       await p.click("#metodika > summary"); await p.waitForTimeout(150);
       const m = await txt(p, "#methodBody");
       assert(/písm\. g/.test(m) && /výklad ČT/.test(m) && /nárok nezakládá/.test(m), "osvobození");
-      assert(m.includes("ověřena k 26. 10. 2026") && m.includes("účinné od 1. 5. 2025") && m.includes("zkontrolována 26. 10. 2026"), "data");
+      assert(m.includes("ověřena k 30. 11. 2026") && m.includes("účinné od 1. 5. 2025") && m.includes("zkontrolována 30. 11. 2026"), "data");
       assert(!/při ZTP\/P se/.test(m), "ZTP/P jako podmínka");
     });
     await t(`[flow ${label}] 10 obnovení a přímý odkaz na českou sekci`, async () => {
@@ -284,7 +284,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
   }
 
   /* ================= Úvodní statistiky ve 4 variantách + nedokončené popisky ================= */
-  const STATS = "103let|€363|17|2633";
+  const STATS = "103let|€363|17|2900";
   await t("statistiky: s JavaScriptem", async () => {
     const ctx = await browser.newContext(); const p = await ctx.newPage(); await p.goto(base);
     assert((await p.$$eval(".stat .num", (els) => els.map((e) => e.textContent.replace(/[\s\u00a0]+/g, "")))).join("|") === STATS); await ctx.close();
@@ -298,7 +298,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
   await t("statistiky a datum: textový extraktor surového HTML (jako crawler, bez DOM)", async () => {
     const raw = await (await fetch(base)).text();
     const text = raw.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").replace(/ ([.;,)])/g, "$1");
-    for (const s of ["103 let", "€ 363", "2 633 hlasů", "znění účinné od 1. 5. 2025; legislativa ověřena k 26. 10. 2026"]) assert(text.includes(s) || text.replace(/€ /g, "€").includes(s.replace("€ ", "€")), "chybí: " + s);
+    for (const s of ["103 let", "€ 363", "2 900 hlasů", "znění účinné od 1. 5. 2025; legislativa ověřena k 30. 11. 2026"]) assert(text.includes(s) || text.replace(/€ /g, "€").includes(s.replace("€ ", "€")), "chybí: " + s);
     assert(!/(stav k|účinné od|ověřena k|zkontrolována)\s*[.;,)]/.test(text), "nedokončený popisek s datem");
     assert(!/\b0 let\b|€ ?0\b/.test(text), "nuly");
   });
@@ -307,7 +307,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
     const body = (await p.innerText("body")).replace(/\s+/g, " "); // innerText = viditelný text, bez obsahu <script>
     assert(!/(stav k|účinné od|ověřena k|zkontrolována|Právní stav)\s*([.;,)]|$)/.test(body), "nedokončený popisek");
     assert(!/NaN|undefined/.test(body), "NaN");
-    assert(body.includes("legislativa ověřena k 26. 10. 2026"), "datum v kartě A");
+    assert(body.includes("legislativa ověřena k 30. 11. 2026"), "datum v kartě A");
     await ctx.close();
   });
 
@@ -409,7 +409,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
     for (const js of [false, true]) {
       const c = await browser.newContext({ javaScriptEnabled: js }); const p = await c.newPage(); await p.goto(base);
       const tx = (await p.innerText(".now-cz")).replace(/\s+/g, " ");
-      assert(/2 460 Kč ročně/.test(tx) && /Schválený není/.test(tx) && /26\. 10\. 2026/.test(tx) && /tisk 231/.test(tx), tx);
+      assert(/2 460 Kč ročně/.test(tx) && /Schválený není/.test(tx) && /30\. 11\. 2026/.test(tx) && /tisk 231/.test(tx), tx);
       assert(!/schválen[oa]? (zrušení|změna)/i.test(tx), "návrh nesmí znít jako schválený");
       assert((await p.getAttribute(".now-more", "href")) === "#legislativa" && await p.$("#legislativa"), "odkaz");
       await c.close();
@@ -513,7 +513,7 @@ const kc = (s) => Number(String(s).replace(/[^\d-]/g, ""));
     assert(/Přímá platba domácnosti/i.test(d) && /neznamená bez nákladů/.test(d) && !/neplatí nic/.test(d), d.slice(0, 200));
     assert(/Stav údajů/i.test(d) && /Primární zdroj/i.test(d) && /Omezení/i.test(d), "údaje o zemi");
     const q = await c.newPage(); await q.goto(base + "#zeme-SI"); await q.waitForTimeout(700);
-    assert(/neoficiální/.test(await q.innerText("#dlgIn")), "omezení u Slovinska");
+    assert(/Omezení/i.test(await q.innerText("#dlgIn")) && !/neoficiální/.test(await q.innerText("#dlgIn")), "Slovinsko: úřední výsledek, bez výhrady o neoficiálnosti");
     await c.close();
   });
   await t("ux2: klávesnice: hlavní cesty mají viditelný fokus", async () => {

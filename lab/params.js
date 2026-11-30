@@ -46,14 +46,14 @@
 
   var P = {
     meta: {
-      version: "2026-10-26.3",
+      version: "2026-11-30.1",
       /* Tři různá data, jediný zdroj. Statické texty v index.html (atribut data-cfg)
          se s nimi kontrolují testem a lze je přepsat příkazem `npm run sync`. */
-      legalDate: "2026-10-26",            // ke kterému dni je legislativa ověřena
-      legalDateLabel: "26. 10. 2026",
+      legalDate: "2026-11-30",            // ke kterému dni je legislativa ověřena
+      legalDateLabel: "30. 11. 2026",
       effectiveLabel: "1. 5. 2025",       // účinnost znění § 4 a § 6 zák. č. 348/2005 Sb. (novela č. 119/2025 Sb.)
       zmEffectiveLabel: "1. 10. 2026",    // účinnost nových částek životního minima
-      dataCheckedLabel: "26. 10. 2026",   // poslední kontrola čísel a zdrojů
+      dataCheckedLabel: "30. 11. 2026",   // poslední kontrola čísel a zdrojů
       dataNote: "Mzdy ISPV 2025 přepočtené růstem mezd 2026; důchody ČSSZ 6/2026; rozpočty ČT a ČRo 2026; tisk 231 ve znění po 1. čtení."
     },
     SRC: SRC,
@@ -93,7 +93,7 @@
       valorization: { value: { threshold: 0.10, step: 0.10 }, cat: "navrh", src: SRC.tisk231, note: "+10 %, jakmile kumulovaná inflace od roku 2026 (resp. od roku před posledním zvýšením) přesáhne 10 p. b." },
       payment: { value: "měsíčně do 15. dne", cat: "navrh", src: SRC.tisk231 },
       multiYear: { value: false, cat: "navrh", src: SRC.tisk231, note: "Text víceletou garanci neobsahuje; RIA ji s odkazem na EMFA doporučuje." },
-      status: { value: "Po 1. čtení (24. 10. 2026), přikázán Výboru pro média a kulturu. Není zákonem.", cat: "fakt", src: SRC.ctk231 }
+      status: { value: "Po 1. čtení (24. 10. 2026); výbor pro média a kulturu 29. 10. přerušil projednávání do 10. 12. 2026, druhé čtení se čeká v lednu 2027. Není zákonem.", cat: "fakt", src: SRC.ctk231 }
     },
 
     /* ---------- Referenční financování ČT a ČRo (Graf C) ---------- */
